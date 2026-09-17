@@ -6,18 +6,18 @@ import ttf2woff2 from 'ttf2woff2';
 const fontPath = process.argv[2];
 
 if (!fontPath) {
-  console.error('❌ Por favor, proporciona la ruta de un archivo .ttf');
+  console.error('Por favor, proporciona la ruta de un archivo .ttf');
   process.exit(1);
 }
 
 const ext = path.extname(fontPath).toLowerCase();
 if (ext !== '.ttf') {
-  console.error('❌ El archivo debe tener extensión .ttf');
+  console.error('El archivo debe tener extensión .ttf');
   process.exit(1);
 }
 
 if (!fs.existsSync(fontPath)) {
-  console.error(`❌ El archivo no existe en la ruta: ${fontPath}`);
+  console.error(`El archivo no existe en la ruta: ${fontPath}`);
   process.exit(1);
 }
 
