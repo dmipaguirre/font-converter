@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import fs from 'fs';
 import path from 'path';
 import ttf2woff from 'ttf2woff';
@@ -23,13 +24,13 @@ if (!fs.existsSync(fontPath)) {
 
 try {
   const ttfBuffer = fs.readFileSync(fontPath);
-  const baseName = path.basename(fontPath, ext);
+  const baseName = path.parse(fontPath).name;
   const dirName = path.dirname(fontPath);
 
   const woffPath = path.join(dirName, `${baseName}.woff`);
   const woff2Path = path.join(dirName, `${baseName}.woff2`);
 
-  console.log(`\n🔄 Procesando: ${baseName}${ext}...`);
+  console.log(`\n🔄 Procesando: ${path.basename(fontPath)}...`);
 
   const woffOutput = ttf2woff(new Uint8Array(ttfBuffer));
   fs.writeFileSync(woffPath, Buffer.from(woffOutput.buffer));
@@ -40,5 +41,7 @@ try {
   console.log(`✅ Creado con éxito: ${woff2Path}\n`);
 
 } catch (error) {
-  console.error('💥 Ocurrió un error durante la conversión:', error.message);
+  const message = error instanceof Error ? error.message : String(error);
+  console.error('💥 Ocurrió un error durante la conversión:', message);
+  process.exitCode = 1;
 }

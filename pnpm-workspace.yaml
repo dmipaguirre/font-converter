@@ -1,0 +1,3 @@
+# Usa la implementación JavaScript incluida en ttf2woff2.
+allowBuilds:
+  ttf2woff2: false
